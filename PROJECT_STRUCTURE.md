@@ -1,99 +1,150 @@
-# PROJECT STRUCTURE - Sysinternals Security Scanner v2.1
+# Sysinternals Security Scanner v3.0
 
-## Overview
-Clean project structure with Virus Scanner module.
+## Project Structure
 
----
-
-## Directory Structure
+## 🎯 Architecture Overview
 
 ```
-ITbaomat/
-├── 📁 SysinternalsSuite/          - Microsoft Sysinternals tools
-├── 📁 dist/                       - Production build
-│   └── SysinternalsSecurityScanner_v2/
-│       ├── SysinternalsSecurityScanner_v2.exe
-│       ├── RUN_AS_ADMIN_v2.bat
-│       ├── README_v2.txt
-│       └── _internal/
-├── 📁 docs/                       - Documentation
-├── 📁 reports/                    - Generated scan reports
-├── 📁 quarantine/                 - Isolated virus files
+project-root/
 │
-├── 📄 Core Modules:
-│   ├── security_scanner.py        - Main scanning engine
-│   ├── threat_analyzer.py         - Threat analysis
-│   └── report_generator.py        - HTML/Text/JSON reports
+├── run.py                    # Quick launcher
 │
-├── 📄 Advanced Modules (v2.0):
-│   ├── network_analyzer.py        - Network threat detection
-│   ├── process_analyzer.py        - Process forensics
-│   ├── registry_analyzer.py       - Registry persistence
-│   ├── disk_analyzer.py           - Ransomware detection
-│   └── advanced_threat_database.py - 21+ threats
+├── src/                      # Main source code
+│   ├── __init__.py
+│   │
+│   ├── app/                  # Application entry
+│   │   ├── __init__.py
+│   │   └── main.py
+│   │
+│   ├── analyzers/            # Security analyzers (Business Logic)
+│   │   ├── __init__.py
+│   │   ├── base.py           # BaseAnalyzer class (Template Pattern)
+│   │   ├── network.py        # Network connections, DNS, firewall
+│   │   ├── process.py        # Process analysis, CPU, handles
+│   │   ├── registry.py       # Registry persistence, IFEO, services
+│   │   ├── disk.py           # Disk, ADS, ransomware detection
+│   │   └── virus.py          # Virus scanner with quarantine
+│   │
+│   ├── core/                 # Core services
+│   │   ├── __init__.py
+│   │   ├── scanner.py        # ScannerOrchestrator - coordinates all
+│   │   ├── threat_engine.py  # Threat analysis and recommendations
+│   │   └── quarantine.py     # Quarantine file management
+│   │
+│   ├── data/                 # Data and configurations
+│   │   ├── __init__.py
+│   │   └── threat_db.py      # Threat definitions and remediation
+│   │
+│   ├── reports/              # Report generators
+│   │   ├── __init__.py
+│   │   ├── html_report.py    # HTML report with styling
+│   │   └── text_report.py    # Plain text report
+│   │
+│   ├── ui/                   # User Interface (Tkinter)
+│   │   ├── __init__.py
+│   │   ├── main_window.py    # Main application window
+│   │   ├── styles.py         # Colors, fonts, dimensions
+│   │   └── components/       # UI components
+│   │       ├── __init__.py
+│   │       ├── header.py     # App header
+│   │       ├── sidebar.py    # Left panel controls
+│   │       ├── status_bar.py # Bottom status bar
+│   │       └── tabs/         # Notebook tabs
+│   │           ├── base_tab.py
+│   │           ├── log_tab.py
+│   │           ├── summary_tab.py
+│   │           ├── network_tab.py
+│   │           ├── process_tab.py
+│   │           ├── registry_tab.py
+│   │           ├── disk_tab.py
+│   │           ├── threat_tab.py
+│   │           ├── virus_tab.py
+│   │           └── quarantine_tab.py
+│   │
+│   └── utils/                # Utilities
+│       ├── __init__.py
+│       ├── logger.py         # Centralized logging
+│       ├── admin.py          # Admin rights check
+│       └── sysinternals.py   # Sysinternals tools wrapper
 │
-├── 📄 Virus Scanner (v2.1):
-│   └── virus_scanner.py           - Virus detection & quarantine
+├── config/
+│   └── sysinternals.json     # Tool configurations
 │
-├── 📄 GUI Application:
-│   └── main_gui_v2.py             - v2.1 GUI (10 tabs)
-│
-├── 📄 Configuration & Build:
-│   ├── sysinternals_config.json   - Tool configuration
-│   ├── build_app_v2.spec          - v2.1 build spec
-│   └── requirements.txt           - Dependencies
-│
-└── 📄 Documentation:
-    ├── README.md                  - Main documentation
-    └── PROJECT_STRUCTURE.md       - This file
+├── SysinternalsSuite/        # Sysinternals tools (external)
+├── reports/                  # Generated reports
+├── quarantine/               # Quarantined files
+└── logs/                     # Application logs
 ```
 
----
+## 🚀 How to Run
 
-## Production Build
-
-**Ready for Distribution:**
-```
-📦 dist/SysinternalsSecurityScanner_v2/
-```
-
-**To run:**
-```
-dist\SysinternalsSecurityScanner_v2\RUN_AS_ADMIN_v2.bat
-```
-
-**To rebuild:**
 ```bash
-python -m PyInstaller build_app_v2.spec --clean
+# Option 1: Quick launcher
+python run.py
+
+# Option 2: Module execution
+python -m src.app.main
 ```
 
----
+## 📦 Key Improvements (v3.0)
 
-## Module Summary
+### 1. Modular Architecture
+- **Separation of Concerns**: UI, Business Logic, Data separated
+- **BaseAnalyzer Pattern**: All analyzers inherit from base class
+- **Reusable Components**: UI components are independent
 
-| Module | Description |
-|--------|-------------|
-| security_scanner.py | Core Sysinternals integration |
-| threat_analyzer.py | Threat detection engine |
-| report_generator.py | Report generation |
-| network_analyzer.py | Network analysis |
-| process_analyzer.py | Process forensics |
-| registry_analyzer.py | Registry scanning |
-| disk_analyzer.py | Disk/Ransomware detection |
-| advanced_threat_database.py | Threat definitions |
-| virus_scanner.py | Virus detection & quarantine |
-| main_gui_v2.py | GUI application (10 tabs) |
+### 2. Code Quality
+- **No more 1200+ line files**: Main window is now ~250 lines
+- **DRY Principle**: Common patterns extracted to base classes
+- **Type Hints**: Better IDE support and documentation
 
-## Virus Scanner Features
+### 3. Maintainability
+- **Easy to extend**: Add new analyzer by extending BaseAnalyzer
+- **Easy to test**: Each module can be tested independently
+- **Clear dependencies**: Import structure is explicit
 
-- **Signature-based detection**: MD5/SHA256 hash matching
-- **Heuristic detection**: Suspicious patterns, API calls
-- **PE Analysis**: Packed executables, high entropy
-- **Script Analysis**: PowerShell, Batch, VBScript
-- **Ransomware detection**: Known extensions
-- **Quarantine management**: Isolate, restore, delete
+### 4. Features
+- **Same functionality** as v2.1
+- **Better error handling**
+- **Centralized logging**
+- **Cleaner reports**
 
----
+## 🔧 Adding New Analyzer
 
-**Last Updated:** December 2025
-**Version:** 2.1 Advanced Edition + Virus Scanner
+```python
+# src/analyzers/new_analyzer.py
+from .base import BaseAnalyzer
+
+class NewAnalyzer(BaseAnalyzer):
+    ANALYZER_NAME = "new"
+    ANALYZER_DESCRIPTION = "New security analyzer"
+    
+    def full_scan(self, **kwargs):
+        # Implementation
+        pass
+    
+    def quick_scan(self, **kwargs):
+        # Implementation
+        pass
+```
+
+## 📊 Module Responsibilities
+
+| Module | Responsibility |
+|--------|---------------|
+| `analyzers/` | Security scanning logic |
+| `core/` | Orchestration and threat analysis |
+| `ui/` | User interface only |
+| `data/` | Static data and configurations |
+| `reports/` | Report generation |
+| `utils/` | Shared utilities |
+
+## 🔄 Migration from v2.1
+
+The old files (`main_gui_v2.py`, `*_analyzer.py`) are still present for reference.
+The new structure in `src/` is the recommended way forward.
+
+To fully migrate:
+1. Test new version: `python run.py`
+2. Verify all features work
+3. Remove old files when confident

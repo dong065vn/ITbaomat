@@ -1,0 +1,65 @@
+{
+  "sysinternals_path": "SysinternalsSuite",
+  "tools": {
+    "autoruns": {
+      "name": "Autoruns",
+      "executable": "autorunsc64.exe",
+      "params": ["-accepteula", "-a", "*", "-c", "-h", "-s", "-v"]
+    },
+    "sigcheck": {
+      "name": "Sigcheck",
+      "executable": "sigcheck64.exe",
+      "params": ["-accepteula", "-e", "-u", "-v", "-s"]
+    },
+    "listdlls": {
+      "name": "ListDLLs",
+      "executable": "Listdlls64.exe",
+      "params": ["-accepteula"]
+    },
+    "streams": {
+      "name": "Streams",
+      "executable": "streams64.exe",
+      "params": ["-accepteula", "-s"]
+    },
+    "handle": {
+      "name": "Handle",
+      "executable": "handle64.exe",
+      "params": ["-accepteula", "-a"]
+    },
+    "pslist": {
+      "name": "PsList",
+      "executable": "pslist64.exe",
+      "params": ["-accepteula", "-t", "-x"]
+    },
+    "procdump": {
+      "name": "ProcDump",
+      "executable": "procdump64.exe",
+      "params": ["-accepteula", "-ma"]
+    },
+    "tcpview": {
+      "name": "TCPView",
+      "executable": "tcpvcon64.exe",
+      "params": ["-accepteula", "-a", "-c"]
+    },
+    "whois": {
+      "name": "Whois",
+      "executable": "whois64.exe",
+      "params": ["-accepteula"]
+    },
+    "du": {
+      "name": "Disk Usage",
+      "executable": "du64.exe",
+      "params": ["-accepteula"]
+    },
+    "accesschk": {
+      "name": "AccessChk",
+      "executable": "accesschk64.exe",
+      "params": ["-accepteula"]
+    }
+  },
+  "scan_settings": {
+    "timeout_seconds": 300,
+    "max_file_size_mb": 100,
+    "scan_depth": 3
+  }
+}
